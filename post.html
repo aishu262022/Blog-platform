@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - BlogSpace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>BlogSpace</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiNlNWU3ZWIiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI5NCIgcj0iNDAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTIwLDE0MGMtNTAsMC05MCwzNC05MCw3NmgxODBjMC00Mi00MC03Ni05MC03NloiIGZpbGw9IiNkNmQxZGQiLz48L3N2Zz4=" alt="Profile" class="profile-avatar">
+                        <span class="profile-name">User</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <div class="dark-mode-toggle">
+                    <input type="checkbox" id="darkModeToggle" class="toggle-input">
+                    <label for="darkModeToggle" class="toggle-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </label>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <main class="post-main">
+        <div class="container">
+            <div class="post-content">
+                <div class="post-header">
+                    <div class="post-meta">
+                        <span class="post-category" id="postCategory">Loading...</span>
+                        <span class="post-date" id="postDate">Loading...</span>
+                    </div>
+                    <h1 class="post-title" id="postTitle">Loading...</h1>
+                    <div class="post-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Author" class="author-avatar" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFNUU3RUIiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjOTQ5M0I4Ij4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaTTEyIDE0QzguNjY3OTIgMTQgNiAxNi42Njc5IDYgMjBWNjZIMTZWMjBDMTYgMTYuNjY3OSAxMy4zMzIxIDE0IDEyIDE0WiIvPgo8L3N2Zz4KPC9zdmc+'">
+                        <div class="author-info">
+                            <span class="author-name" id="postAuthor">Loading...</span>
+                            <span class="author-bio">Blogger</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="post-image">
+                    <img id="postImage" src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Post Image" onerror="this.src='https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+
+                <div class="post-body">
+                    <div class="post-text" id="postContent">
+                        <p>Loading content...</p>
+                    </div>
+                </div>
+
+                <div class="post-actions">
+                    <div class="action-buttons-left">
+                        <button class="like-btn" id="likeBtn" title="Like this post">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count" id="likeCount">0</span>
+                        </button>
+                        <button class="comment-btn" onclick="document.getElementById('commentInput').focus()" title="Add a comment">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                    </div>
+                    <div class="share-buttons">
+                        <span class="share-label">Share:</span>
+                        <button class="share-btn facebook" onclick="sharePost('facebook')" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="share-btn twitter" onclick="sharePost('twitter')" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="share-btn linkedin" onclick="sharePost('linkedin')" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                        <button class="share-btn whatsapp" onclick="sharePost('whatsapp')" title="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="share-btn copy-link" onclick="copyLink()" title="Copy link">
+                            <i class="fas fa-link"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h3 class="comments-title">Comments</h3>
+                <div class="comment-form">
+                    <div class="comment-input-group">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Your Avatar" class="comment-avatar" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFNUU3RUIiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjOTQ5M0I4Ij4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaTTEyIDE0QzguNjY3OTIgMTQgNiAxNi42Njc5IDYgMjBWNjZIMTZWMjBDMTYgMTYuNjY3OSAxMy4zMzIxIDE0IDEyIDE0WiIvPgo8L3N2Zz4KPC9zdmc+'">
+                        <div class="comment-input-container">
+                            <textarea id="commentInput" placeholder="Write a comment..." rows="3"></textarea>
+                            <button class="comment-submit" onclick="addComment()">Post Comment</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="comments-list" id="commentsList">
+                    <!-- Comments will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - BlogSpace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>BlogSpace</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiNlNWU3ZWIiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI5NCIgcj0iNDAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTIwLDE0MGMtNTAsMC05MCwzNC05MCw3NmgxODBjMC00Mi00MC03Ni05MC03NloiIGZpbGw9IiNkNmQxZGQiLz48L3N2Zz4=" alt="Profile" class="profile-avatar">
+                        <span class="profile-name">User</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <div class="dark-mode-toggle">
+                    <input type="checkbox" id="darkModeToggle" class="toggle-input">
+                    <label for="darkModeToggle" class="toggle-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </label>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Switcher Section -->
+    <main class="profile-main">
+        <div class="container">
+            <div class="profile-container">
+                <!-- Current User Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDI0MCAyNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTAwIiByPSI5MCIgZmlsbD0iIzM1OGNmZiIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9Ijk0IiByPSI0MCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMjAsMTQwYy01MCwwLTkwLDM0LTkwLDc2aDE4MGMwLTQyLTQwLTc2LTkwLTc2WiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="User Avatar" id="profileAvatarLarge">
+                    </div>
+                    <div class="profile-info">
+                        <h1 class="profile-name-large" id="profileNameLarge">User</h1>
+                        <p class="profile-email" id="profileEmail">Currently posting as</p>
+                    </div>
+                </div>
+
+                <!-- Custom User Form -->
+                <div class="user-form-section">
+                    <h3>Create Custom User</h3>
+                    <div class="user-form">
+                        <input type="text" id="customUserName" placeholder="Enter name (e.g., John Doe)" class="user-input">
+                        <input type="email" id="customUserEmail" placeholder="Enter email (e.g., john@example.com)" class="user-input">
+                        <button type="button" onclick="addNewUser()" class="btn-primary">Use This Identity</button>
+                    </div>
+                </div>
+
+                <!-- Quick User Switcher -->
+                <div class="quick-users-section">
+                    <h3>Quick Switch Users</h3>
+                    <div class="user-grid" id="quickUsersGrid">
+                        <!-- Users will be rendered here dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // SIMPLE FUNCTION THAT WILL WORK
+        function addNewUser() {
+            const name = document.getElementById('customUserName').value.trim();
+            const email = document.getElementById('customUserEmail').value.trim() || '';
+            
+            if (!name) {
+                alert('Please enter a name!');
+                return;
+            }
+            
+            // Try multiple ways to get blogPlatform
+            const bp = window.blogPlatform || window.BlogPlatform;
+            if (bp) {
+                bp.addQuickUser(name, email);
+                bp.switchUser(name, email, bp.getColorForName(name));
+                document.getElementById('customUserName').value = '';
+                document.getElementById('customUserEmail').value = '';
+                alert('Switched to ' + name + '!');
+            } else {
+                // Force create if needed
+                setTimeout(() => {
+                    const bp2 = window.blogPlatform || window.BlogPlatform;
+                    if (bp2) {
+                        bp2.addQuickUser(name, email);
+                        bp2.switchUser(name, email, bp2.getColorForName(name));
+                        document.getElementById('customUserName').value = '';
+                        document.getElementById('customUserEmail').value = '';
+                        alert('Switched to ' + name + '!');
+                    } else {
+                        alert('Still not ready - check console for errors');
+                    }
+                }, 1000);
+            }
+        }
+
+        function showMyPosts() {
+            window.location.href = 'index.html';
+            setTimeout(() => { if (window.blogPlatform) blogPlatform.showMyPosts(); }, 100);
+        }
+
+        function clearAllPosts() {
+            if (window.blogPlatform && confirm('Are you sure you want to delete ALL posts? This cannot be undone.')) {
+                blogPlatform.posts = [];
+                blogPlatform.savePosts();
+                blogPlatform.showNotification('All posts deleted', 'success');
+            }
+        }
+
+        // Ensure quick users render after the app initializes and wire the button
+        document.addEventListener('DOMContentLoaded', () => {
+            const tryRender = () => {
+                if (window.blogPlatform && blogPlatform.renderQuickUsers) {
+                    blogPlatform.renderQuickUsers();
+                } else {
+                    setTimeout(tryRender, 50);
+                }
+            };
+            tryRender();
+
+            // Button now uses onclick="addNewUser()" - much simpler!
+
+            const resetBtn = document.getElementById('resetIdentitiesBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    if (window.blogPlatform) {
+                        localStorage.removeItem('quickUsers');
+                        localStorage.removeItem('currentUser');
+                        // Reload defaults and UI
+                        blogPlatform.quickUsers = blogPlatform.loadQuickUsers();
+                        blogPlatform.currentUser = blogPlatform.loadCurrentUser() || {
+                            name: 'Aishu',
+                            email: 'aishu@example.com',
+                            bio: 'Blogger',
+                            avatar: blogPlatform.generateAvatar('AI', '#ff6b6b')
+                        };
+                        blogPlatform.saveCurrentUser();
+                        blogPlatform.applyCurrentUserToUI();
+                        blogPlatform.renderQuickUsers();
+                        blogPlatform.showNotification('Identities reset', 'success');
+                    }
+                });
+            }
+
+            // Allow Enter key to submit custom user form
+            document.querySelectorAll('.user-input').forEach(input => {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') addNewUser();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

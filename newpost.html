@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post - BlogSpace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>BlogSpace</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiNlNWU3ZWIiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI5NCIgcj0iNDAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTIwLDE0MGMtNTAsMC05MCwzNC05MCw3NmgxODBjMC00Mi00MC03Ni05MC03NloiIGZpbGw9IiNkNmQxZGQiLz48L3N2Zz4=" alt="Profile" class="profile-avatar">
+                        <span class="profile-name">User</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <div class="dark-mode-toggle">
+                    <input type="checkbox" id="darkModeToggle" class="toggle-input">
+                    <label for="darkModeToggle" class="toggle-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </label>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Create Post Section -->
+    <main class="create-post-main">
+        <div class="container">
+            <div class="create-post-header">
+                <h1>Create New Post</h1>
+                <p>Share your thoughts and ideas with the community</p>
+            </div>
+
+            <form class="create-post-form" id="createPostForm">
+                <div class="form-group">
+                    <label for="postTitle">Post Title</label>
+                    <input type="text" id="postTitle" name="title" required placeholder="Enter your post title...">
+                </div>
+
+                <div class="form-group">
+                    <label for="postCategory">Category</label>
+                    <select id="postCategory" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="tech">Tech</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="travel">Travel</option>
+                        <option value="food">Food</option>
+                        <option value="fashion">Fashion</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postImage">Featured Image</label>
+                    <div class="image-upload-options">
+                        <div class="upload-option">
+                            <input type="radio" id="uploadFile" name="imageType" value="file" checked>
+                            <label for="uploadFile">Upload from device</label>
+                            <input type="file" id="postImageFile" accept="image/*" style="margin-top: 0.5rem;">
+                        </div>
+                        <div class="upload-option">
+                            <input type="radio" id="uploadUrl" name="imageType" value="url">
+                            <label for="uploadUrl">Use image URL</label>
+                            <input type="url" id="postImageUrl" placeholder="https://example.com/image.jpg" style="margin-top: 0.5rem;" disabled>
+                        </div>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px; margin-top: 1rem;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="postDescription">Short Description</label>
+                    <textarea id="postDescription" name="description" required placeholder="Write a brief description of your post..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Post Content</label>
+                    <textarea id="postContent" name="content" required placeholder="Write your post content here..." rows="15"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="previewPost()">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Publish Post
+                    </button>
+                </div>
+            </form>
+
+            <!-- Preview Modal -->
+            <div class="preview-modal" id="previewModal">
+                <div class="preview-content">
+                    <div class="preview-header">
+                        <h3>Post Preview</h3>
+                        <button class="close-preview" onclick="closePreview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="preview-body" id="previewBody">
+                        <!-- Preview content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
